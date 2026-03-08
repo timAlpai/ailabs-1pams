@@ -1,0 +1,133 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}Register - {{ app.name }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <!-- Header -->
+        <div>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-white">
+                Join AI Labs Community
+            </h2>
+            <p class="mt-2 text-center text-sm text-gray-400">
+                Already have an account?
+                <a href="/auth/login" class="font-medium text-cyan-400 hover:text-cyan-300 transition">
+                    Sign in
+                </a>
+            </p>
+        </div>
+
+        <!-- Form -->
+        <form class="mt-8 space-y-6" method="POST" action="/auth/register">
+            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+            
+            {% if errors %}
+            <div class="bg-red-500/10 border border-red-500 text-red-400 px-4 py-3 rounded-lg">
+                <ul class="list-disc list-inside">
+                    {% for error in errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="space-y-4">
+                <!-- Name -->
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
+                        Full name
+                    </label>
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        required
+                        value="{{ old('name') }}"
+                        class="appearance-none relative block w-full px-4 py-3 bg-slate-800 border border-slate-700 text-white placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition"
+                        placeholder="John Doe"
+                    >
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
+                        Email address
+                    </label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        value="{{ old('email') }}"
+                        class="appearance-none relative block w-full px-4 py-3 bg-slate-800 border border-slate-700 text-white placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition"
+                        placeholder="you@example.com"
+                    >
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-300 mb-2">
+                        Password
+                    </label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        minlength="8"
+                        class="appearance-none relative block w-full px-4 py-3 bg-slate-800 border border-slate-700 text-white placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition"
+                        placeholder="••••••••"
+                    >
+                    <p class="mt-1 text-xs text-gray-500">Minimum 8 characters</p>
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+                    <label for="password_confirm" class="block text-sm font-medium text-gray-300 mb-2">
+                        Confirm password
+                    </label>
+                    <input
+                        id="password_confirm"
+                        name="password_confirm"
+                        type="password"
+                        autocomplete="new-password"
+                        required
+                        class="appearance-none relative block w-full px-4 py-3 bg-slate-800 border border-slate-700 text-white placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition"
+                        placeholder="••••••••"
+                    >
+                </div>
+
+                <!-- Terms -->
+                <div class="flex items-start">
+                    <input
+                        id="terms"
+                        name="terms"
+                        type="checkbox"
+                        required
+                        class="h-4 w-4 mt-1 bg-slate-800 border-slate-700 rounded focus:ring-cyan-500 text-cyan-500"
+                    >
+                    <label for="terms" class="ml-2 block text-sm text-gray-400">
+                        I agree to the
+                        <a href="/terms" class="text-cyan-400 hover:text-cyan-300">Terms of Service</a>
+                        and
+                        <a href="/privacy" class="text-cyan-400 hover:text-cyan-300">Privacy Policy</a>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div>
+                <button
+                    type="submit"
+                    class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-cyan-500 hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 transition"
+                >
+                    Create account
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

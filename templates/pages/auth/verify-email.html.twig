@@ -1,0 +1,61 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}Email Verified - {{ app.name }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full text-center">
+        {% if success %}
+        <!-- Success -->
+        <div class="rounded-lg bg-slate-800 border border-slate-700 p-8">
+            <div class="w-16 h-16 mx-auto bg-green-500/10 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">
+                Email Verified!
+            </h2>
+            <p class="text-gray-400 mb-6">
+                Your email has been successfully verified. You can now access all free content.
+            </p>
+            <a
+                href="/auth/login"
+                class="inline-block bg-cyan-500 hover:bg-cyan-600 text-white font-medium px-6 py-3 rounded-lg transition"
+            >
+                Sign in to your account
+            </a>
+        </div>
+        {% else %}
+        <!-- Error -->
+        <div class="rounded-lg bg-slate-800 border border-slate-700 p-8">
+            <div class="w-16 h-16 mx-auto bg-red-500/10 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">
+                Verification Failed
+            </h2>
+            <p class="text-gray-400 mb-6">
+                This verification link is invalid or has expired. Please request a new one.
+            </p>
+            <div class="space-y-3">
+                <a
+                    href="/auth/login"
+                    class="block bg-slate-700 hover:bg-slate-600 text-white font-medium px-6 py-3 rounded-lg transition"
+                >
+                    Back to login
+                </a>
+                <a
+                    href="/auth/resend-verification"
+                    class="block text-cyan-400 hover:text-cyan-300 transition"
+                >
+                    Resend verification email
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

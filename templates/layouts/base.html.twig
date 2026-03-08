@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ app.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    
+    <title>{% block title %}{{ app.name }}{% endblock %}</title>
+    
+    <meta name="description" content="{% block meta_description %}AI Labs Community - Technical community for AI infrastructure builders{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}AI, machine learning, infrastructure, community{% endblock %}">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="{% block og_title %}{{ app.name }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ block('meta_description') }}{% endblock %}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:url" content="{{ app.url }}{{ app.request.uri ?? '' }}">
+    <meta property="og:image" content="{% block og_image %}{{ app.url }}/assets/images/og-default.png{% endblock %}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+    {% block styles %}{% endblock %}
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Theme color -->
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body class="min-h-screen bg-slate-900 text-white">
+    {% include 'partials/header.html.twig' %}
+    
+    <main class="container mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% include 'partials/footer.html.twig' %}
+    
+    <!-- JavaScript -->
+    <script src="/assets/js/main.js"></script>
+    {% block scripts %}{% endblock %}
+    
+    {% if app.debug %}
+    <script>
+        console.log('Debug mode enabled');
+        console.log('App:', {{ app|json_encode|raw }});
+    </script>
+    {% endif %}
+</body>
+</html>

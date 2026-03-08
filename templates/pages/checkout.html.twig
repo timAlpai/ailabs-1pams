@@ -1,0 +1,85 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block title %}Subscribe - {{ app.name }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">Complete Your Subscription</h1>
+            <p class="text-gray-400">You're subscribing to the <span class="text-cyan-400 font-semibold">{{ tier|title }}</span> tier</p>
+        </div>
+
+        <div class="bg-slate-800 rounded-xl p-8 border border-slate-700">
+            <!-- Plan Summary -->
+            <div class="border-b border-slate-700 pb-6 mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-400">Plan</span>
+                    <span class="text-white font-medium">{{ tier|title }}</span>
+                </div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-400">Billing</span>
+                    <span class="text-white">{{ interval == 'YEAR' ? 'Yearly' : 'Monthly' }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-400">Amount</span>
+                    <span class="text-2xl font-bold text-white">€{{ amount }}</span>
+                </div>
+                {% if interval == 'YEAR' %}
+                <p class="text-sm text-green-400 mt-2">You're saving 20% with yearly billing!</p>
+                {% endif %}
+            </div>
+
+            <!-- Benefits -->
+            <div class="mb-6">
+                <h3 class="text-white font-medium mb-3">What's included:</h3>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    {% for benefit in benefits %}
+                    <li class="flex items-center">
+                        <svg class="w-4 h-4 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        {{ benefit }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- PayPal Button -->
+            <div id="paypal-button-container"></div>
+
+            <div class="mt-6 text-center text-sm text-gray-400">
+                <p>You'll be redirected to PayPal to complete your subscription.</p>
+                <p class="mt-2">By subscribing, you agree to our <a href="/terms" class="text-cyan-400 hover:text-cyan-300">Terms of Service</a>.</p>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center">
+            <a href="/membership" class="text-gray-400 hover:text-white">← Back to plans</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.paypal.com/sdk/js?client-id={{ paypal_client_id }}&vault=true&intent=subscription"></script>
+<script>
+paypal.Buttons({
+    createSubscription: function(data, actions) {
+        return actions.subscription.create({
+            'plan_id': '{{ paypal_plan_id }}'
+        });
+    },
+    onApprove: function(data, actions) {
+        // Redirect to success page
+        window.location.href = '/membership/success?subscription_id=' + data.subscriptionID;
+    },
+    onCancel: function(data) {
+        // Redirect to cancelled page
+        window.location.href = '/membership/cancelled';
+    },
+    onError: function(err) {
+        console.error('PayPal error:', err);
+        alert('An error occurred. Please try again.');
+    }
+}).render('#paypal-button-container');
+</script>
+{% endblock %}

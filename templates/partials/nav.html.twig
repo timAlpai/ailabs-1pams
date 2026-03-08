@@ -1,0 +1,107 @@
+<nav class="bg-slate-800 border-b border-slate-700">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+            <!-- Logo -->
+            <a href="/" class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                AI Labs
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/" class="text-gray-300 hover:text-white transition {% if current_path == '/' %}text-white font-semibold{% endif %}">
+                    Home
+                </a>
+                <a href="/library" class="text-gray-300 hover:text-white transition {% if current_path starts with '/library' %}text-white font-semibold{% endif %}">
+                    Library
+                </a>
+                <a href="/build-logs" class="text-gray-300 hover:text-white transition {% if current_path starts with '/build-logs' %}text-white font-semibold{% endif %}">
+                    Build Logs
+                </a>
+                <a href="/membership" class="text-gray-300 hover:text-white transition {% if current_path starts with '/membership' %}text-white font-semibold{% endif %}">
+                    Membership
+                </a>
+            </div>
+            
+            <!-- Right Side -->
+            <div class="flex items-center space-x-4">
+                <!-- Search -->
+                <button class="text-gray-400 hover:text-white transition" onclick="toggleSearch()">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                
+                {% if auth_user() %}
+                    <!-- Notifications -->
+                    <button class="relative text-gray-400 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                        <span class="absolute top-0 right-0 w-2 h-2 bg-cyan-500 rounded-full"></span>
+                    </button>
+                    
+                    <!-- User Menu -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open" class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center text-sm font-medium">
+                                {{ auth_user().name|first|upper }}
+                            </div>
+                        </button>
+                        
+                        <div x-show="open" @click.away="open = false" class="absolute right-0 mt-2 w-48 bg-slate-700 rounded-lg shadow-lg py-1 z-50">
+                            <div class="px-4 py-2 border-b border-slate-600">
+                                <p class="text-white font-medium">{{ auth_user().name }}</p>
+                                <p class="text-gray-400 text-sm">{{ auth_user().email }}</p>
+                                {% if auth_user().tier != 'free' %}
+                                    <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded bg-cyan-500/20 text-cyan-400 mt-1">
+                                        {{ auth_user().tier|title }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                            <a href="/dashboard" class="block px-4 py-2 text-gray-300 hover:bg-slate-600">Dashboard</a>
+                            <a href="/membership/status" class="block px-4 py-2 text-gray-300 hover:bg-slate-600">Membership</a>
+                            <a href="/settings" class="block px-4 py-2 text-gray-300 hover:bg-slate-600">Settings</a>
+                            <form method="POST" action="/auth/logout">
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="block w-full text-left px-4 py-2 text-gray-300 hover:bg-slate-600">
+                                    Sign Out
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="/auth/login" class="text-gray-300 hover:text-white transition">Login</a>
+                    <a href="/auth/register" class="bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-lg transition">
+                        Get Started
+                    </a>
+                {% endif %}
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="md:hidden text-gray-300 hover:text-white" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4">
+            <a href="/" class="block py-2 text-gray-300 hover:text-white">Home</a>
+            <a href="/library" class="block py-2 text-gray-300 hover:text-white">Library</a>
+            <a href="/build-logs" class="block py-2 text-gray-300 hover:text-white">Build Logs</a>
+            <a href="/membership" class="block py-2 text-gray-300 hover:text-white">Membership</a>
+        </div>
+    </div>
+</nav>
+
+<script>
+function toggleMobileMenu() {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+function toggleSearch() {
+    // Implement search modal
+    console.log('Search toggled');
+}
+</script>
